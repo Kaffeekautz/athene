@@ -1,0 +1,14 @@
+[tool.poetry]
+name = "athene"
+version = "0.1.0"
+description = "Production-grade document OCR and archival pipeline."
+authors = ["Your Name <your@email.com>"]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<4.0"
+python-dotenv = "^1.0.0"
+ocrmypdf = "^16.0.0"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
