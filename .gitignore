@@ -3,3 +3,6 @@
 verarbeitung/**/*.pdf
 code/**/*.pdf
 verarbeitung/**/*.txt
+.venv/
+__pycache__/
+.env
