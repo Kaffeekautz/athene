@@ -22,6 +22,7 @@ def run(doc: Document) -> Document:
         safe_copy(doc.output_pdf, archive_path)
         set_permissions(archive_path)
         doc.status = "archived"
+        doc.archived_path = archive_path  # <--- für Renaming-Stage
     except Exception as e:
         doc.status = "failed"
         doc.error = f"Archival failed: {e}"

@@ -27,4 +27,8 @@ def process_document(source_path: Path) -> Document:
     doc = metadata.run(doc)
     # Archival Output
     doc = archive.run(doc)
+
+    # Deterministisches Renaming (Standardkonfiguration)
+    from stages import rename
+    doc = rename.run(doc)
     return doc

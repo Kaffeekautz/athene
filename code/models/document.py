@@ -18,3 +18,4 @@ class Document:
     metadata: Dict[str, Any] = field(default_factory=dict)
     status: str = "pending"  # pending, failed, archived, etc.
     error: Optional[str] = None
+    archived_path: Optional[Path] = None  # für Renaming-Stage
