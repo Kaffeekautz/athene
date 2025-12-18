@@ -2,7 +2,7 @@
 Unit tests for renamer.py metadata extraction functions.
 """
 import unittest
-from stages.rename.renamer import extract_date, extract_sender, extract_doctype, propose_filename
+from athene.stages.rename.renamer import extract_date, extract_sender, extract_doctype, propose_filename
 
 class TestMetadataExtraction(unittest.TestCase):
     def test_extract_date_iso(self):

@@ -8,9 +8,10 @@ Deterministic, conservative document renaming stage for Athene pipeline.
 import re
 import os
 import shutil
-import logging
 from pathlib import Path
 from typing import Optional, Dict, Any, Tuple
+from athene.config import Config
+import argparse
 
 # Example config (should be loaded from file in real use)
 DEFAULT_CONFIG = {
@@ -114,7 +115,6 @@ def propose_filename(metadata: Dict[str, Tuple[Optional[str], float]], docid: st
     filename_base = '__'.join(parts)
     filename_base = re.sub(r'[^\w.-]', '_', filename_base)
     # Prüfe auf bestehende Dateien und zähle ggf. hoch
-    from config import Config
     output_dir = getattr(Config, 'OUTBOX_DIR', Path('.'))
     filename = filename_base + '.pdf'
     counter = 1
@@ -151,7 +151,7 @@ def rename_document(
         log_entries.append('No source path for renaming. Skipping.')
     else:
         # Ziel: Output-Ordner, nicht Archive
-        from config import Config
+
         output_dir = getattr(Config, 'OUTBOX_DIR', src_path.parent)
         base_name = new_filename[:-4]  # ohne .pdf
         ext = '.pdf'
@@ -196,7 +196,6 @@ def rename_document(
 
 # --- Example CLI usage ---
 if __name__ == "__main__":
-    import argparse
     parser = argparse.ArgumentParser(description="Propose or apply deterministic document renaming.")
     parser.add_argument("src", type=str, help="Path to PDF file")
     parser.add_argument("ocr", type=str, help="Path to OCR text file")
