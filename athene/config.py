@@ -22,6 +22,11 @@ class Config:
     TESSERACT_PATH: Optional[str] = os.getenv("ATHENE_TESSERACT_PATH")
     OCR_PSM: int = int(os.getenv("ATHENE_OCR_PSM", "1"))
     OCR_OEM: int = int(os.getenv("ATHENE_OCR_OEM", "1"))
+    RAGCTIVATED: bool = os.getenv("RAG", "False").lower() in ("true", "1", "yes")
+    AICTIVATED: bool = os.getenv("AI", "False").lower() in ("true", "1", "yes")
+    OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
+    MODEL: str = os.getenv("MODEL", "")
+    TEMPERATURE: float = float(os.getenv("TEMPERATURE", "0"))
     # Add more config as needed
 
     @classmethod

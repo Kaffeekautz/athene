@@ -1,7 +1,7 @@
 """
 Quality control stage: Heuristics for OCR quality, page count, etc.
 """
-from models.document import Document
+from athene.models.document import Document
 
 def run(doc: Document) -> Document:
     # Example heuristics

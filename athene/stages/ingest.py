@@ -2,8 +2,8 @@
 Ingest stage: Validate, hash, and register document.
 """
 from pathlib import Path
-from models.document import Document
-from utils.hashing import sha256sum
+from athene.models.document import Document
+from athene.utils.hashing import sha256sum
 import mimetypes
 import uuid
 

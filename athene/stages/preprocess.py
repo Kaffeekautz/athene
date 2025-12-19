@@ -1,7 +1,7 @@
 """
 Preprocessing stage: Deskew, normalize, DPI, etc.
 """
-from models.document import Document
+from athene.models.document import Document
 
 def run(doc: Document) -> Document:
     # Placeholder: Call external tools (e.g., ImageMagick) for deskew, normalize, etc.
